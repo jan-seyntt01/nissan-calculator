@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autocentral Loan Calculator</title>
+
+    <!--<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />-->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="m-design.css">
+    <!--GOOGLE FONTS
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap" rel="stylesheet" />
+-->
+    <link rel="manifest" href="manifest.json">
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
+
+
+</head>
+
+<body>
+    <nav class="navbar shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="Images/AutoCentral.png" alt="AutoCentral Logo" height="80" class="me-2" />
+                <span class="text-dark">AUTOCENTRAL</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="overlay">
+        <div class="card calculator-card shadow">
+            <div class="calculator-header">Auto Loan Calculator</div>
+
+            <div class="card-body">
+                <div class="row g-3">
+                    <!-- Auto Information -->
+                    <div class="col-12 section-title">Auto Information:</div>
+
+                    <!-- Branch 
+                    <div class="col-md-4">
+                        <div class="label-row">
+                            <label>Brand</label>
+                            <small class="text-danger d-none" id="branchError">Input required</small>
+                        </div>
+                        <select class="form-select mb-2" id="branch">
+                            <option value="">Select Brand</option>
+                            <option value="Nissan">Nissan</option>
+                            <option value="MG">MG</option>
+                            <option value="Suzuki">Suzuki</option>
+                            <option value="GAC">GAC</option>
+                            <option value="Hyundai">Hyundai</option>
+                            <option value="Subaru">Subaru</option>
+                        </select>
+                    </div>
+                -->
+
+                    <!-- Make -->
+                    <div class="col-md-4">
+                        <div class="label-row">
+                            <label>Brand</label>
+                            <small class="text-danger d-none" id="makeError">Input required</small>
+                        </div>
+                        <select class="form-select mb-2" id="make" onchange="updateModels()">
+                            <option value="">Select Brand</option>
+                            <option value="Nissan">Nissan</option>
+                            <option value="MG">MG</option>
+                            <option value="Suzuki">Suzuki</option>
+                            <option value="GAC">GAC</option>
+                            <option value="Hyundai">Hyundai</option>
+                            <option value="Subaru">Subaru</option>
+                            <option value="JMC">JMC</option>
+                        </select>
+                    </div>
+
+                    <!-- Model -->
+                    <div class="col-md-4">
+                        <div class="label-row">
+                            <label>Model</label>
+                            <small class="text-danger d-none" id="modelError">Input required</small>
+                        </div>
+                        <select class="form-select mb-2" id="model" disabled>
+                            <option value="">Select Model</option>
+                        </select>
+                    </div>
+
+
+                    <div class="col-md-4">
+                        <div class="label-row">
+                            <label>Transmission</label>
+                            <small class="text-danger d-none" id="transmissionError">Input required</small>
+                        </div>
+                        <!--
+                        <input type="text" class="form-control mb-2" id="transmission"
+                            placeholder="Input Transmission" />
+                        -->
+                        <select class="form-select mb-2" id="transmission">
+                            <option value="">Select Type</option>
+                            <option value="Manual">Manual</option>
+                            <option value="Automatic">Automatic</option>
+                            <option value="EV">EV</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="label-row">
+                            <label>Year</label>
+                            <small class="text-danger d-none" id="yearError">Input required</small>
+                        </div>
+                        <input type="number" class="form-control mb-2" id="year" placeholder="Input Year" />
+                    </div>
+
+                    <div class="col-12 divider"></div>
+
+                    <div class="row g-3 align-items-stretch">
+
+                        <!-- LEFT COLUMN (Payment + Client/Sales) -->
+                        <div class="col-md-8 d-flex flex-column">
+
+                            <div class="section-title">Payment Process:</div>
+
+                            <!-- Payment Process -->
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="label-row">
+                                        <label>Bank</label>
+                                        <small class="text-danger d-none" id="bankError">Input required</small>
+                                    </div>
+                                    <input type="text" class="form-control mb-2" id="bank"
+                                        placeholder="e.g. BDO, BPI, Metrobank" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="label-row">
+                                        <label>Interest Rate (%)</label>
+                                        <small class="text-danger d-none" id="interestRateError">Input required</small>
+                                    </div>
+                                    <input type="number" class="form-control mb-2" id="interestRate" step="0.01" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="label-row">
+                                        <label>Purchase Price</label>
+                                        <small class="text-danger d-none" id="priceError">Input required</small>
+                                    </div>
+                                    <input type="number" class="form-control mb-2" id="price" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="label-row">
+                                        <label>Down Payment</label>
+                                        <small class="text-danger d-none" id="downpaymentError">Input required</small>
+                                    </div>
+                                    <select class="form-select mb-2" id="downpayment">
+                                        <option value="">Select</option>
+                                        <option value="0.15">15%</option>
+                                        <option value="0.20">20%</option>
+                                        <option value="0.30">30%</option>
+                                        <option value="0.40">40%</option>
+                                        <option value="0.50">50%</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="label-row">
+                                        <label>Payment Terms</label>
+                                        <small class="text-danger d-none" id="termsError">Input required</small>
+                                    </div>
+                                    <select class="form-select mb-2" id="terms">
+                                        <option value="">Select Months</option>
+                                        <option value="12">12 Months</option>
+                                        <option value="18">18 Months</option>
+                                        <option value="24">24 Months</option>
+                                        <option value="36">36 Months</option>
+                                        <option value="48">48 Months</option>
+                                        <option value="60">60 Months</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="divider my-3"></div>
+
+                            <!-- Client + Sales Rep -->
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="section-title">Client:</div>
+                                    <div class="label-row">
+                                        <label>Name</label>
+                                        <small type="number" class="text-danger d-none" id="clientNameError">input
+                                            required</small>
+                                    </div>
+                                    <input class="form-control mb-2" id="clientName">
+                                    <div class="label-row">
+                                        <label>Contact Number</label>
+                                        <small class="text-danger d-none" id="clientPhoneError">Invalid number</small>
+                                    </div>
+                                    <input type="number" class="form-control" id="clientPhone">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="section-title">Sales Representative:</div>
+
+                                    <div class="label-row">
+                                        <label>Name</label>
+                                        <small class="text-danger d-none" id="salesRepNameError">Input required</small>
+                                    </div>
+                                    <input class="form-control mb-2" id="salesRepName">
+                                    <div class="label-row">
+                                        <label>Contact Number</label>
+                                        <small class="text-danger d-none" id="salesRepPhoneError">Invalid number</small>
+                                    </div>
+                                    <input type="number" class="form-control" id="salesRepPhone">
+                                </div>
+
+                        <div class="col-md-6 mt-5">
+                            <div class="label-row">
+                                <label>Price List Valid Until:</label>
+                                <small class="text-danger d-none" id="validityDateError">Input required</small>
+                            </div>
+                            <input type="text" class="form-control mb-2" id="validityDate"
+                                placeholder="e.g. January 2026" />
+                        </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT COLUMN (SUMMARY – spans everything) -->
+                        <div class="col-md-4 d-flex">
+                            <div class="summary-box w-100 d-flex flex-column">
+                                <label class="fw-bold">Summary Results:</label>
+                                <div class="flex-grow-1" id="summary"></div>
+
+                                <div class="text-end mt-2">
+                                    <button class="btn btn-sm btn-print d-none" style="background:#ad2126;color:#fff"
+                                        id="printBtn" onclick="preparePrint()">
+                                        Print
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Buttons -->
+                    <div class="col-12 text-center mt-4">
+                        <button class="btn btn-danger px-4 me-2" onclick="computeLoan()">
+                            Compute
+                        </button>
+                        <button class="btn btn-danger px-4" onclick="clearForm()">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Print Template -->
+    <div class="print-template" id="printTemplate">
+        <div class="header">
+            <img src="Images/logo-white1.png" alt="AutoCentral Logo"
+                style="height:80px; width: 200px; margin-bottom:3px; padding: 0" />
+            <h2 style="font-size: 16px; margin-bottom: 5px">
+                Auto Loan Calculator Summary
+            </h2>
+            <p style="font-size: 10pt; color: #666" id="printDate">Generated on:</p>
+        </div>
+
+        <div class="print-two-col">
+            <div class="section">
+                <div class="section-title">AUTO INFORMATION</div>
+                <div id="printAutoInfo"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">PAYMENT DETAILS</div>
+                <div id="printPaymentInfo"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">CLIENT</div>
+                <div id="printClient"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">SALES REPRESENTATIVE</div>
+                <div id="printSalesRep"></div>
+            </div>
+        </div>
+
+        <!-- Bank Requirements Table -->
+        <div class="bank-req-section">
+            <table class="bank-table-final">
+                <thead>
+                    <tr>
+                        <th colspan="4" class="gray-title">LIST OF BANK REQUIREMENTS</th>
+                    </tr>
+                    <tr>
+                        <th class="gray-sub">LOCALLY EMPLOYED</th>
+                        <th class="gray-sub">OFW</th>
+                        <th class="gray-sub">BUSINESS</th>
+                        <th class="gray-sub">FREEBIES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="req-content">
+                            <div class="req-item">1. Valid IDs (2)</div>
+                            <div class="req-item">2. Latest Certificate of Employment (with Compensation)</div>
+                            <div class="req-item">3. Latest 3 Months Payslip</div>
+                            <div class="req-item">4. Latest ITR 2316</div>
+                            <div class="req-item">5. Proof of Billing (House)</div>
+                        </td>
+                        <td class="req-content">
+                            <div class="req-item">1. Valid IDs (2)</div>
+                            <div class="req-item">2. Latest Employment Contract (with Compensation & Term)</div>
+                            <div class="req-item">3. Latest 3 Months Payslip</div>
+                            <div class="req-item">4. Latest 3 Months Proof of Remittance (to Allottee)</div>
+                            <div class="req-item">5. Proof of Billing (House)</div>
+                        </td>
+                        <td class="req-content">
+                            <div class="req-item">1. Valid IDs (2)</div>
+                            <div class="req-item">2. Latest Business Permit (DTI/SEC)</div>
+                            <div class="req-item">3. Latest 6 Months Bank Statement of Business Income</div>
+                            <div class="req-item">4. Latest ITR 1701 w/ AFS</div>
+                            <div class="req-item">5. Proof of Billing (House)</div>
+                        </td>
+                        <td class="req-content freebie-text">
+                            <strong>ALL-IN-FINANCING INCLUSIONS</strong>
+                            <div>LTO REGISTRATION & TPL 3 YRS</div>
+                            <div>COMPREHENSIVE INSURANCE 1 YR</div>
+                            <div>CHATTEL & MORTGAGE FEES</div>
+                            <div>TINT, MATTING, FUEL, UMBRELLA & SEAT COVER for Non-Leather Seats</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <!--
+                        <td colspan="4" class="gray-footer">
+                            This PRICE LIST is valid until __________________. Prices is SUBJECT TO CHANGE without prior
+                            notice.
+                        </td>
+                        -->
+                        <td colspan="4" class="gray-footer">
+                            This PRICE LIST is valid until
+                            <span id="printValidityDate">__________________</span>.
+                            Prices are SUBJECT TO CHANGE without prior notice.
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <section class="brand-footer-block">
+            <div class="brand-strip py-4">
+                <div class="container">
+                    <div class="brand-row">
+                        <img src="Images/suzuki.png" class="brand-logo" alt="Suzuki">
+                        <img src="Images/nissan.png" class="brand-logo" alt="Nissan">
+                        <img src="Images/subaru.png" class="brand-logo" alt="Subaru">
+                        <img src="Images/hyundai.png" class="brand-logo" alt="Hyundai">
+                        <img src="Images/jmc.png" class="brand-logo" alt="JMC">
+                        <img src="Images/gacmotor.png" class="brand-logo" alt="GAC Motor">
+                        <img src="Images/mg.png" class="brand-logo" alt="MG">
+                    </div>
+                </div>
+            </div>
+
+            <div class="print-footer">
+                <p>
+                    This is an auto-generated computation from Autocentral Loan Calculator.
+                </p>
+                <p>All prices and computation are based on the approval rate at 20%, 30%, 50% DP with our partner banks.
+                </p>
+            </div>
+        </section>
+
+        <script src="m-function.js"></script>
+        <script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
